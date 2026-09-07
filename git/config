@@ -3,9 +3,6 @@
 	smudge = git-lfs smudge -- %f
 	process = git-lfs filter-process
 	required = true
-[user]
-	name = Vakarva
-	email = 151787968+Vakarva@users.noreply.github.com
 [init]
 	defaultBranch = main
 [core]

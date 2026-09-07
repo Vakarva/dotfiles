@@ -30,6 +30,8 @@ Neovim config lives in its own repo,
 
 ```sh
 git clone https://github.com/Vakarva/.dotfiles.git ~/.dotfiles
+git config --global user.name "<name>"
+git config --global user.email "<email>"
 cd ~/.dotfiles
 brew bundle install   # installs Homebrew packages, casks, and fonts
 ./link.sh             # symlinks everything into $HOME (idempotent)
