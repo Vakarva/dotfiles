@@ -33,6 +33,7 @@ brew "helm"
 brew "istioctl"
 brew "kubernetes-cli"
 brew "opentofu"
+brew "postgresql"
 brew "rustup" # keg-only; PATH handled in zsh/.zprofile — run `rustup default stable` once
 brew "shellcheck"
 brew "shfmt"
