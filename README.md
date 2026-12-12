@@ -1,7 +1,7 @@
 # dotfiles
 
-macOS configuration for zsh (powerlevel10k + hand-rolled plugin loader), tmux,
-Ghostty, AeroSpace, Karabiner-Elements, git, and mise.
+macOS configuration for zsh (powerlevel10k + hand-rolled plugin loader), Rex,
+AeroSpace, Karabiner-Elements, git, and mise.
 
 The split: **brew owns ambient defaults, [mise](https://mise.jdx.dev) owns
 project precision.** Anything ever run ad-hoc in a shell lives in the
@@ -33,17 +33,13 @@ git clone https://github.com/Vakarva/.dotfiles.git ~/.dotfiles
 git config --global user.name "<name>"
 git config --global user.email "<email>"
 cd ~/.dotfiles
-brew bundle install   # installs Homebrew packages, casks, and fonts
+brew bundle install   # installs Homebrew packages and casks
 ./link.sh             # symlinks everything into $HOME (idempotent)
 git clone git@github.com:Vakarva/nvim.git ~/.config/nvim
 exec zsh              # first launch clones and compiles zsh plugins
 mise install          # installs tools pinned in mise/config.toml
 rustup default stable # installs the rust toolchain
 ```
-
-Then in tmux, press `prefix + I` to install plugins via [TPM](https://github.com/tmux-plugins/tpm)
-(TPM clones itself on first `tmux.conf` load if missing — otherwise clone it to
-`~/.config/tmux/plugins/tpm`).
 
 ## Notes
 
@@ -52,7 +48,6 @@ Then in tmux, press `prefix + I` to install plugins via [TPM](https://github.com
   plain file. After editing settings in the Karabiner GUI, check the symlink
   survived (`ls -l ~/.config/karabiner/karabiner.json`) and re-run `./link.sh`
   if not.
-- The JetBrains Mono font is used by Ghostty (`ghostty/config`).
 - **Podman on M1/M2**: podman 6 defaults to the libkrun provider, which
   passes `--nested` to krunkit and fails on chips older than M3. The fix is
   `provider = "applehv"` under `[machine]` in
